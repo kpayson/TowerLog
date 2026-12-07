@@ -31,7 +31,8 @@ theorem f_le_finf (m n : ℕ) : f m n ≤ finf n := by
   rw [prod_Icc_eq_exp]
   have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
   refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) hn
-  exact sum_le_tsum (range m) (fun k _ => log_L_nonneg (k+1) n) (summable_logL n)
+  exact (summable_logL n).sum_le_tsum (range m)
+    (fun k _ => log_L_nonneg (k+1) n)
 
 /-- Each f_m is increasing in m. -/
 theorem f_mono_m (m n : ℕ) : f m n ≤ f (m+1) n := by

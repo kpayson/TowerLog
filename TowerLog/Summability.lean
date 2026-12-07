@@ -37,7 +37,7 @@ theorem hasDerivAt_lgIter (j : ℕ) :
     have hg : g 0 x = x := by simp [g]
     refine (hasDerivAt_lgIter_one hx1).congr_deriv ?_
     rw [hg]
-    field_simp
+    field_simp; simp
   | succ j ih =>
     intro x hx
     have hxj : (T j : ℝ) ≤ x :=
@@ -158,7 +158,7 @@ lemma geom_bound (j : ℕ) :
     norm_num at this
     linarith
   have h4 : (Real.log 2) ^ (j+1) ≤ (3/4 : ℝ) ^ (j+1) :=
-    pow_le_pow_left (Real.log_nonneg (by norm_num)) h3 _  -- ⚠ may be pow_le_pow_left₀
+    pow_le_pow_left₀ (Real.log_nonneg (by norm_num)) h3 _
   linarith
 
 lemma sum_B (J : ℕ) : ∑ j ∈ range J, ((1/2 : ℝ) ^ j + (3/4 : ℝ) ^ (j+1)) ≤ 5 := by
@@ -210,7 +210,7 @@ theorem summable_inv_of_dominates (F : ℕ → ℝ) (hF : ∀ m n, f m n ≤ F n
   have hTN : N ≤ T N := T_strictMono.id_le N
   calc ∑ n ∈ range N, 1 / F n
       ≤ ∑ n ∈ range (T N), 1 / F n :=
-        Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset.2 hTN)
+        Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.2 hTN)
           (fun n _ _ => one_div_nonneg.2 (hnn n))
     _ = 1 / F 0 + ∑ n ∈ Ico (T 0) (T N), 1 / F n := by
         rw [Finset.range_eq_Ico, Finset.sum_eq_sum_Ico_succ_bot (T_pos N)]

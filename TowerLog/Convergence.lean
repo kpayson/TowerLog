@@ -117,7 +117,7 @@ theorem summable_logL (n : ℕ) : Summable (fun k : ℕ => Real.log (L (k+1) n))
 def logProd (n : ℕ) : ℝ := ∑' k : ℕ, Real.log (L (k+1) n)
 
 lemma logProd_nonneg (n : ℕ) : 0 ≤ logProd n :=
-  tsum_nonneg (fun k => log_L_nonneg _ _)
+  tsum_nonneg (fun _ => log_L_nonneg _ _)
 
 /-- f_∞(n) = n * ∏_{k ≥ 1} L_k(n)   (as  n * exp (Σ log L_k(n)) ). -/
 def finf (n : ℕ) : ℝ := (n : ℝ) * Real.exp (logProd n)
